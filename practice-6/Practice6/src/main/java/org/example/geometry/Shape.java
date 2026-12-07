@@ -3,18 +3,25 @@ import java.util.Objects;
 
 public abstract class Shape implements Comparable<Shape>{
     private String name;
+    private final ShapeType type;
 
-    public Shape (String name) {
-        if (name==null || name=="") {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
+    public Shape (String name, ShapeType type) {
+        if (name==null || name.isEmpty()) {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
 
         this.name = name;
+        this.type = type;
+    }
+
+    public ShapeType getType() {
+        return type;
     }
 
     public abstract double getPerimeter ();
 
     @Override
-    public String toString () {
-        return "Название: " + name;
+    public String toString() {
+        return "Название: " + name +
+                ", Тип: " + type.getName();
     }
 
     @Override

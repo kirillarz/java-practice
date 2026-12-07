@@ -1,46 +1,58 @@
 package org.example.geometry;
 import java.util.Objects;
+import java.util.Arrays;
 
 public class Rectangle extends Shape {
-    private double x1;
-    private double y1;
-    private double x2;
-    private double y2;
+    private final Point point1;
+    private final Point point2;
 
     public Rectangle (String name, double x1, double y1, double x2, double y2) {
         if (x1==x2 || y1==y2) {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
 
-        super(name);
-        this.x1 = x1;
-        this.y1 = y1;
-        this.x2 = x2;
-        this.y2 = y2;
+        super(name, ShapeType.RECTANGLE);
+        this.point1 = new Point(x1, y1);
+        this.point2 = new Point(x2, y2);
     }
 
     @Override
-    public double getPerimeter () {
-        return 2 * (Math.abs(x2-x1) + Math.abs(y2-y1));
+    public double getPerimeter() {
+        return 2 * (Math.abs(point2.x() - point1.x()) + Math.abs(point2.y() - point1.y()));
     }
 
     @Override
-    public String toString () {
-        return super.toString() + ", Координаты: ("+ x1 + ", "+ y1 + "), ("+ x2 + ", "+ y2 + "), Периметр: " + getPerimeter();
+    public String toString() {
+        return super.toString() +
+                ", Координаты: " + point1 + ", " + point2 +
+                ", Периметр: " + getPerimeter();
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (super.equals(obj) == false) {return false;}
+        if (super.equals(obj) == false) {
+            return false;
+        }
 
         Rectangle other = (Rectangle) obj;
 
-        return Double.compare(this.x1, other.x1) == 0 &&
-                Double.compare(this.y1, other.y1) == 0 &&
-                Double.compare(this.x2, other.x2) == 0 &&
-                Double.compare(this.y2, other.y2) == 0;
+        return this.point1.equals(other.point1) &&
+                this.point2.equals(other.point2);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), x1, y1, x2, y2);
+        return Objects.hash(super.hashCode(), point1, point2);
+    }
+
+    public Point[] getSortedPoints() {
+        Point[] points = {
+                point1,
+                new Point(point1.x(), point2.y()),
+                new Point(point2.x(), point1.y()),
+                point2
+        };
+
+        Arrays.sort(points);
+
+        return points;
     }
 }

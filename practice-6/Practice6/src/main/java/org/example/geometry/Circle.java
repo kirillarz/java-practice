@@ -7,7 +7,7 @@ public class Circle extends Shape {
     public Circle (String name, double radius) {
         if (radius<=0) {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
 
-        super(name);
+        super(name, ShapeType.CIRCLE);
         this.radius = radius;
     }
 
