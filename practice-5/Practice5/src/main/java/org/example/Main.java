@@ -1,17 +1,40 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import org.example.geometry.Shape;
+import org.example.geometry.Circle;
+import org.example.geometry.Rectangle;
+import java.util.Arrays;
+
 public class Main {
     static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+        Shape[] shapes = {
+                new Circle("Круг 1", 5),
+                new Rectangle("Прямоугольник 1", 1, 2, 4, 6),
+                new Circle("Круг 2", 10),
+                new Rectangle("Прямоугольник 2", 2, 3, 8, 7)
+        };
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
+        double totalPerimeter = 0;
+
+        for (Shape shape : shapes) {
+            System.out.println(shape);
+            totalPerimeter += shape.getPerimeter();
         }
+
+        System.out.println("Общий периметр: " + totalPerimeter);
+
+        System.out.println(shapes[0].compareTo(shapes[1]));
+        System.out.println(shapes[1].compareTo(shapes[0]));
+        System.out.println(shapes[0].compareTo(shapes[0]));
+
+
+        Arrays.sort(shapes);
+
+        System.out.println("\nФигуры после сортировки:");
+
+        for (Shape shape : shapes) {
+            System.out.println(shape);
+        }
+
     }
 }

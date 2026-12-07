@@ -1,7 +1,7 @@
 package org.example.geometry;
 import java.util.Objects;
 
-public class Shape {
+public abstract class Shape implements Comparable<Shape>{
     private String name;
 
     public Shape (String name) {
@@ -10,9 +10,7 @@ public class Shape {
         this.name = name;
     }
 
-    public double getPerimeter () {
-        return 0;
-    }
+    public abstract double getPerimeter ();
 
     @Override
     public String toString () {
@@ -35,5 +33,10 @@ public class Shape {
     @Override
     public int hashCode() {
         return Objects.hash(name);
+    }
+
+    @Override
+    public int compareTo(Shape other) {
+        return Double.compare(this.getPerimeter(), other.getPerimeter());
     }
 }
