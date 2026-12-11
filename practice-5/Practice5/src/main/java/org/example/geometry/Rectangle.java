@@ -8,7 +8,8 @@ public class Rectangle extends Shape {
     private double y2;
 
     public Rectangle (String name, double x1, double y1, double x2, double y2) {
-        if (x1==x2 || y1==y2) {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
+        if (!Double.isFinite(x1) || !Double.isFinite(y1) ||
+                !Double.isFinite(x2) || !Double.isFinite(y2) || x1==x2 || y1==y2) {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
 
         super(name);
         this.x1 = x1;

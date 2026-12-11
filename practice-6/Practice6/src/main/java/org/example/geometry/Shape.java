@@ -6,7 +6,7 @@ public abstract class Shape implements Comparable<Shape>{
     private final ShapeType type;
 
     public Shape (String name, ShapeType type) {
-        if (name==null || name.isEmpty()) {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
+        if (name==null || name.isBlank()) {throw new IllegalArgumentException("Неправильные данные при создании фигуры");}
 
         this.name = name;
         this.type = type;
@@ -14,6 +14,10 @@ public abstract class Shape implements Comparable<Shape>{
 
     public ShapeType getType() {
         return type;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public abstract double getPerimeter ();
