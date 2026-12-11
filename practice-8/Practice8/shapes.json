@@ -1,0 +1,9 @@
+[ {
+  "type" : "CIRCLE",
+  "name" : "круг1",
+  "params" : [ 1211.0 ]
+}, {
+  "type" : "RECTANGLE",
+  "name" : "прямоуг1",
+  "params" : [ 1.0, 2.0, 5.0, 7.0 ]
+} ]
