@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import org.example.geometry.Rectangle;
 import org.example.geometry.Circle;
 import org.example.geometry.Shape;
+import org.example.geometry.ShapeManager;
 
 public class Main {
     static void main() {
@@ -83,34 +84,8 @@ public class Main {
 
         System.out.println("\nЗадание 3");
 
-        Rectangle rectangle = new Rectangle("Прямоугольник", 1, 2, 4, 6);
-        Circle circle = new Circle("Круг", 5);
-
-        Shape rectangle2 = new Rectangle("Прямоугольник 2", 2, 3, 8, 7);
-        Shape circle2 = new Circle("Круг 2", 10);
-
-        Shape[] shapes = {rectangle, rectangle2, circle, circle2};
-
-        double totalPerimeter = 0;
-
-        for (Shape shape : shapes) {
-            System.out.println(shape);
-            totalPerimeter += shape.getPerimeter();
-        }
-
-        System.out.println("Общий периметр: " + totalPerimeter);
-
-        try {
-            Circle circle3 = new Circle("Круг 3", -5);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
-
-        Rectangle rectangle3 = new Rectangle("Прямоугольник", 1, 2, 4, 6);
-
-        System.out.println(rectangle.equals(rectangle3));
-        System.out.println(rectangle.equals(circle));
-        System.out.println(rectangle.hashCode() == rectangle3.hashCode());
+        Menu menu = new Menu();
+        menu.run();
 
     }
 }

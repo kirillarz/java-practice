@@ -25,6 +25,8 @@ public class Main {
             System.out.print(output[i] + ", ");
         }
 
+
+
         Practice2.menu();
 
     }
